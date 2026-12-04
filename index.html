@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vumwrqMsNvc+v9/CG3NwsH0BmzYe2YUlUiuKb/1LrzU='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZ81kRHA8elJvIJFvfppKsQOozcDtqe8p9HfWcUHY2w='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -109,6 +109,7 @@ h1{position:relative;z-index:0;font-size:min(15.4vw,24vh);line-height:.86;font-w
 .made li button{text-decoration:underline 5px transparent;text-underline-offset:5px;transition:text-decoration-color .15s}
 .made li button:hover,.made li button:focus-visible,.made li button.on{text-decoration-color:var(--sun)}
 .made p{font-size:16px;line-height:1.4;margin-top:12px;max-width:21em}
+.hero .now .now-dot{display:none}
 .reset{position:relative;margin-top:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;transition:transform .12s}
 .reset:active{transform:scale(.96)}
 .reset[hidden]{display:none}
@@ -432,6 +433,33 @@ dialog[open] .game{animation:pop .35s var(--ease-pop) both}
   .made h2{font-size:17px}
   .made li button{font-size:22px;padding:4px}
   .made p{font-size:15px;margin-top:8px}
+  /* home, mobile: clear hierarchy — statement, detail, actions, toy */
+  .lede{font-size:16px;line-height:1.5}
+  .lede .l1{display:block;font-size:21px;line-height:1.28;font-weight:650;letter-spacing:-.018em;margin-bottom:10px;text-wrap:balance}
+  .lede .l2{display:block;text-wrap:pretty}
+  .hero .socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;position:relative;z-index:5}
+  .below>div:first-child{position:relative;z-index:5}
+  .hero .socials a{justify-content:center;min-height:46px;padding:0 10px;border-radius:999px;background:var(--mist);font-size:15px;transition:transform .15s var(--ease-out),background-color .15s}
+  .hero .socials a::after{display:none}
+  .hero .socials a[data-mail]{order:-1;background:var(--ink);color:#fff}
+  .hero .socials a:active{transform:scale(.96)}
+  .hero .socials a[data-mail] .bubble{left:0;transform:translate(0,-6px)}
+  .hero .socials a[data-mail] .bubble.on{transform:none}
+  .hero .now{display:flex;align-items:center;font-size:14px;margin-top:14px}
+  .hero .now .now-dot{display:inline-block;width:8px;height:8px;margin-right:8px}
+  .made{background:var(--mist);border-radius:20px;padding:16px 16px 14px}
+  .made h2{font-size:15px;font-weight:650}
+  .made ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 0}
+  .made li{grid-column:span 2}
+  .made li:nth-child(n+4){grid-column:span 3}
+  .made li button{width:100%;font-size:16px;line-height:1;padding:11px 8px;border-radius:999px;background:#fff;text-decoration:none;transition:transform .15s var(--ease-out),background-color .15s,color .15s}
+  .made li button:active{transform:scale(.95)}
+  .made li button.on{background:var(--sun);color:#fff}
+  .made .pc{display:none}
+  .made p{font-size:13px;line-height:1.4;margin-top:10px}
+  .hero .now{display:none}
+  h1{font-size:min(22.5vw,150px)}
+  .strip{height:clamp(100px,14svh,170px)}
   .strip{height:clamp(130px,19svh,180px)}
   .peek-hit{right:.08em;top:-.2em;width:.42em;height:.32em}
   .me-wrap.up .peek-hit{top:-.36em;height:.5em}
@@ -546,22 +574,22 @@ dialog[open] .game{animation:pop .35s var(--ease-pop) both}
 
     <div class="below">
       <div>
-        <p class="lede in" style="--d:.45s">I'm a designer from Maastricht, currently interning at Manifesto Design in Marbella. I design brands and interfaces, research first and details until the very end, and I keep a close eye on AI because it's changing how this work gets made.</p>
+        <p class="lede in" style="--d:.45s"><span class="l1">I'm a designer from Maastricht, currently interning at Manifesto Design in Marbella.</span> <span class="l2">I design brands and interfaces, research first and details until the very end, and I keep a close eye on AI because it's changing how this work gets made.</span></p>
         <div class="socials in" style="--d:.55s">
           <a href="https://nl.linkedin.com/in/louis-mullers-193283380" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://www.instagram.com/louis_mullers/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="mailto:mullerslouis2@gmail.com" data-mail>Email</a>
         </div>
-        <p class="now in" style="--d:.62s">Currently in Marbella<span class="clock"></span>.</p>
+        <p class="now in" style="--d:.62s"><span class="now-dot" aria-hidden="true"></span>Currently in Marbella<span class="clock"></span>.</p>
       </div>
       <div class="made in" style="--d:.65s">
         <h2>Fields I work in</h2>
         <ul>
-          <li><button data-f="maas">Branding,</button></li>
-          <li><button data-f="marb">UX/UI,</button></li>
-          <li><button data-f="foot">web,</button></li>
-          <li><button data-f="gym">print,</button></li>
-          <li><button data-f="game">AI.</button></li>
+          <li><button data-f="maas">Branding<span class="pc">,</span></button></li>
+          <li><button data-f="marb">UX/UI<span class="pc">,</span></button></li>
+          <li><button data-f="foot">web<span class="pc">,</span></button></li>
+          <li><button data-f="gym">print<span class="pc">,</span></button></li>
+          <li><button data-f="game">AI<span class="pc">.</span></button></li>
         </ul>
         <p>Cut a piece out of any field and stick it wherever you like.</p>
         <button class="reset" id="reset" hidden>Start over</button>
@@ -723,7 +751,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---- hidden things: what has been found so far ---- */
 const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
-if(TOUCH){const h=document.getElementById('lang-hint');if(h)h.textContent='Tap one to read my intro in that language.';const p=document.querySelector('.made p');if(p)p.textContent='Tap a field to cut a piece out, then tap anywhere to stick it.'}
+if(TOUCH){const h=document.getElementById('lang-hint');if(h)h.textContent='Tap one to read my intro in that language.';const p=document.querySelector('.made p');if(p)p.textContent='Tap a field, then tap anywhere to stick it.'}
 const EGGS=[['ttt','Tic-tac-toe','Something is hiding behind my photo on the home page.'],['fullset','Full set','Cut a piece out of every field on the home page.'],['louis','Name wave',TOUCH?'On the home page, tap my name five times.':'On the home page, type my first name.'],['konami','Konami code',TOUCH?'Swipe an old cheat code anywhere: up, up, down, down, left, right, left, right.':'An old cheat code still works: up, up, down, down and so on.'],['gym','Reps',TOUCH?'Tap \'The gym\' in the moving lines on About three times.':'Type the three-letter place where I spend my evenings.'],
  ['ball','Keepy-uppy','One word in the moving lines on About can be kicked.'],['lift','Max lift','There is a small barbell on About.'],['drag','Throw the lines','The moving lines on About can be grabbed.'],['lang','Polyglot','Say hello in French, Dutch or German on About.'],['seek','Hide and seek',TOUCH?'Tap the little one peeking over the blue band on About.':'Get close to the little one on the blue band.'],
  ['memory','Memory','Two small cards sit next to a sentence on Work.'],['reflex','Reflexes','One full stop on Work is not like the others.'],['approved','Quality control','On Work, scroll all the way down and back up.'],
